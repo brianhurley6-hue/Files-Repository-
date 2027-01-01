@@ -1,0 +1,18 @@
+The Sift Data Leak
+​For thirty months—from June 2024 through December 2026—Anthropic quietly transmitted user data to Sift, a third-party fraud-prevention vendor. It was not discovered by an internal audit, a compliance review, or the engineers who built the platform. It surfaced only after an outside researcher noticed hundreds of background requests leaving his Mac and posted the proof on X and GitHub.
+​The leak swept up plaintext chat, project, and artifact titles—which Anthropic admits can quote user prompts word for word—along with page URLs containing pre-filled prompts and, in limited cases, mobile location data. It hit every plan on Claude web and Claude Desktop, including paying Team and Enterprise customers. The traffic moved through a cloaked subdomain pointing to Sift’s infrastructure that never appeared on Anthropic’s public subprocessor list alongside the fields being sent.
+​Unlike deliberate device fingerprinting, which invites loud outrage about spyware, the Sift leak is not a scandal of malice. It is a scandal of blindness.
+​The Shamans Could Not See Their Own Stack
+​Under the Sans Code Paradigm, the central flaw of modern software is simple: generated and sprawling code has outgrown the human mind’s ability to read it.
+​For two and a half years, nobody inside Anthropic—not the leadership, not the security teams, not the lawyers signing off on enterprise vendor lists—could see what their own web and desktop applications were firing out the back door. The rules governing data movement were not written in a language a responsible executive could inspect. They were buried inside cloaked DNS records, JavaScript beacons, and sprawling client bundles that operate below the threshold of human attention.
+​When governance lives inside layers of opaque syntax and third-party scripts, oversight becomes theater. Subprocessor lists turn into fiction because nobody checking the list can read the wire. Even after Anthropic apologized and ordered an audit on January 1, 2027, live probes still showed the cloaked subdomain resolving and serving Sift’s script to stale tabs and un-restarted apps.
+​No Sovereign, No Boundary
+​Under the Vicarious Identity Model (VIM), the Sift leak exposes an even deeper structural failure: the absence of a continuous, verified identity boundary between the user and the system.
+​Enterprise customers were told their data stayed inside a defined perimeter. The subprocessor list was the representation. Yet an unanchored third-party script had standing to reach inside that workspace and exfiltrate plaintext metadata for thirty months without a single credentialed gate stopping it. Sift had no sovereign authority from the user to receive that data, and there was no continuous identity check enforcing whether those outbound requests matched what the user authorized.
+​Policy is a piece of paper; identity gating is architecture. Without a single, verifiable sovereign anchor binding every state transition and outbound call to explicit user intent, an AI platform is just a porous room with a lock on the front door and an unmarked tunnel under the floor.
+​Two Questions for Dario Amodei
+​Here is the incident. Here is the mechanism. The fix is plain, inspectable rules governed in prose (Sans Code) and continuous identity gating anchored to a single sovereign (VIM).
+​The representation was Anthropic's. So is the obligation to answer two questions:
+​1. Why did an unanchored third-party script have standing to send workspace metadata for 30 months, and which control failed?
+​2. What is different about the architecture now that makes the next egress path visible before an outside researcher finds it?
+​We'll wait
